@@ -1,0 +1,30 @@
+{
+  "release": "R01",
+  "status": "暫定閲覧版・未公開",
+  "source_translation": "BV06_Modern_087.zip",
+  "source_translation_sha256": "5057082bec02dd9dd8912e0b8b0c074fa66dfed390c87fbe051179aea223bef6",
+  "source_primary": "BV06_Primary_143_Final_Patch.zip",
+  "source_primary_sha256": "99253186200651d89d1e38c9f91bbc11ae8ea3b218a721b0c24ec0b59fc9df10",
+  "letters": 361,
+  "segments": 2294,
+  "source_regions": 10739,
+  "held_regions": 4150,
+  "letter_counts": {
+    "巻十五": 264,
+    "巻十六": 93,
+    "追加": 4
+  },
+  "source_ledger_match": "pass",
+  "html_roundtrip_text_match": "pass",
+  "unique_ids": "pass",
+  "local_links_checked": 741,
+  "noindex_pages": 4,
+  "javascript_syntax": "pass",
+  "browser_test": {
+    "status": "not_passed",
+    "detail": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://preview.invalid/bunsho-v06/index.html\nCall log:\n  - navigating to \"https://preview.invalid/bunsho-v06/index.html\", waiting until \"domcontentloaded\"\n"
+  },
+  "public_deployment": false,
+  "outside_translation_regions": 3234,
+  "notes": "原文は一次校正案（領域順・保留を含む）。根拠画像の実体は同梱せず、国立国会図書館の原刊画像へのリンク及び台帳の根拠情報を保持。ブラウザ操作・実画面検証は環境制限により未完了。"
+}

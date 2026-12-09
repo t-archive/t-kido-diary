@@ -1,0 +1,33 @@
+{
+  "source": "Kido_Koden_V01_Translation_Provisional_198.zip",
+  "source_sha256": "22c2564d712b3122f701bac4b01adeea2b00effd62d289dfb5f659b7b6e41cba",
+  "chapters": 52,
+  "units": 10281,
+  "source_rows_total": 34746,
+  "source_rows_mapped": 34266,
+  "excluded_rows": 480,
+  "doubts": 22743,
+  "doubts_with_unit": 22727,
+  "doubts_without_unit": 16,
+  "display_roles": {
+    "見出し": 661,
+    "図版説明": 59,
+    "本文・引用": 3825,
+    "頁構造": 2385,
+    "監査注記": 773,
+    "系図": 49,
+    "注記・欄外": 1779,
+    "年譜": 713,
+    "目次": 19,
+    "奥付": 18
+  },
+  "html_pages": 56,
+  "unit_anchors_verified": 10281,
+  "internal_links": "pass",
+  "noindex": "all generated HTML",
+  "browser_test": "blocked by environment administrator; real rendering/navigation not verified",
+  "source_tables_modified": false,
+  "publication": false,
+  "merged_source_units": 5,
+  "search_logic_test": "pass (Node.js; simulated DOM)"
+}

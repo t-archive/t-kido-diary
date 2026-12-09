@@ -13,7 +13,7 @@ window.KIDO = {
     let resolve, reject;
     const promise = new Promise((a,b) => { resolve = a; reject = b; });
     const entry = {promise,resolve,reject,timer:null}; this.pending.set(k,entry);
-    const s = document.createElement('script'); s.src = 'data/' + k + '.js';
+    const s = document.createElement('script'); s.src = 'data/' + k + '.js?v=20261128-F46';
     const fail = message => {
       s.remove();
       if (this.pending.get(k) !== entry) return;

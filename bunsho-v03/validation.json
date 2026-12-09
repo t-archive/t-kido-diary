@@ -1,0 +1,15 @@
+{
+  "entries": 264,
+  "letters": 263,
+  "units": 3062,
+  "translation_doubts": 4879,
+  "front_rows": 308,
+  "structural_rows": 592,
+  "source_and_translation_exact_match": 3062,
+  "duplicate_ids": 0,
+  "missing_local_links": 0,
+  "noindex": true,
+  "formal_review": false,
+  "browser_test": true,
+  "browser_test_scope": "Chromium embedded HTML and CSS, search, mode switch, reset, mobile horizontal overflow"
+}

@@ -172,10 +172,16 @@ function modernText(text, cls, words, notes) {
   }
   return body;
 }
+function appendCollation(container, entries) {
+  if (!entries?.length) return;
+  container.append(disclosure('校記・注記範囲', box => {
+    for (const entry of entries) box.append(el('p', '', entry.text));
+  }));
+}
 function sourceBlock(s, words) {
   const b = el('section','span-block'), p = el('div','source-location'), meta = pageById.get(s.ref);
   p.append(linkPage(s.ref,`${meta.koma}コマ ${meta.side === 'right' ? '右' : '左'} の原文全文を開く ↗`));
-  b.append(p,textBody(s.quote,'body-text',words)); return b;
+  b.append(p,textBody(s.quote,'body-text',words)); appendCollation(b,s.collation_notes); return b;
 }
 function checkpointBlock(p, words, inline, nameNotes) {
   const part = el('section', 'cp-reading'); part.id = 'cp-' + p.id; part.tabIndex = -1;
@@ -270,7 +276,7 @@ function buildPage(p,meta,words) {
   const related = el('div','related'), links = el('div','unit-links'); related.append(el('h3','','この半頁に接続する現代語訳'));
   for (const id of p.translation_ids) links.append(unitButton(id)); related.append(links);
   if (!p.translation_ids.length) related.append(el('p','hint','この半頁を参照する訳単位はありません。架空の訳は補っていません。'));
-  body.append(related); view.append(body);
+  appendCollation(body,p.collation_notes); body.append(related); view.append(body);
   if (p.hold_unit_ids.length || p.date_OPEN_unit_ids?.length) {
     view.append(el('p', 'hint', 'この半頁に対応する記事には未確定の箇所があります。各記事の末尾で確認できます。'));
   }

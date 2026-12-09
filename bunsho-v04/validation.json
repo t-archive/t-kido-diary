@@ -1,0 +1,23 @@
+{
+  "basis_primary": "BV04_Primary_089_一次校正最終統合.zip",
+  "basis_primary_sha256": "5060f46baa82cb37e60ed6234e80ebf805c509c7fea0e285d592d6f7129650bc",
+  "basis_translation": "BV04_Translation_026.zip",
+  "basis_translation_sha256": "0c105471227a81f6599659f06987bd8e5ac98723d0ef40d09bcb23e19b097c7c",
+  "letters": 293,
+  "body_frames": 219,
+  "translation_units": 1861,
+  "source_anchor_ids": 7128,
+  "translation_uncertainty_units": 912,
+  "supplement_units": 92,
+  "supplement_source_rows": 337,
+  "supplement_uncertainty_units": 43,
+  "front_rows": 315,
+  "excluded_candidate_rows": 798,
+  "local_links_checked": 2313,
+  "rendered_source_and_translation_exact": true,
+  "noindex": true,
+  "formal_acceptance": false,
+  "external_deployment": false,
+  "limitations": "原刊画像URLは第089版のコマ番号に基づく。外部リンク到達・ブラウザ実機動作・訳文意味精度の独立検証は未実施。",
+  "search_js_syntax_and_mock_tests": "PASS"
+}

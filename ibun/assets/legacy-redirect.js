@@ -1,0 +1,1 @@
+(()=>{const mode=location.pathname.split('/').pop().replace('.html','');const id=new URLSearchParams(location.search).get('id')||location.hash.slice(1);if(!['original','translation','compare'].includes(mode)||!/^IB-TL-\d{6}$/.test(id)||Number(id.slice(-6))<1||Number(id.slice(-6))>480)return;location.replace(`${mode}/${id}.html#${id}`)})();
