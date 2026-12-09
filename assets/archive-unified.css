@@ -1,0 +1,61 @@
+/* Shared visual language based on the Kido diary pages */
+:root{--archive-bg:#f3f0e8;--archive-paper:#fffdf8;--archive-ink:#283b37;--archive-muted:#626b63;--archive-line:#d6daca;--archive-green:#315c48;--archive-green-soft:#e8eee3;--archive-gold:#9c8355}
+html{background:var(--archive-bg);color:var(--archive-ink)}
+body.ibun-page,body.public-page.bunsho,body.bunsho{margin:0;background:var(--archive-bg);color:var(--archive-ink);font-family:var(--jp-sans,"Yu Gothic","Meiryo",system-ui,sans-serif);font-size:16px;line-height:1.9}
+body.ibun-page a,body.public-page.bunsho a,body.bunsho a{color:var(--archive-green);text-underline-offset:4px}
+body.ibun-page h1,body.public-page.bunsho h1,body.bunsho h1{font-family:var(--jp-serif,"Yu Mincho",serif);font-size:clamp(25px,3vw,32px);font-weight:500;line-height:1.6;letter-spacing:.025em;color:var(--archive-ink)}
+body.ibun-page h2,body.public-page.bunsho h2,body.bunsho h2{font-family:var(--jp-serif,"Yu Mincho",serif);font-weight:500;color:var(--archive-ink)}
+body.ibun-page > header{margin:0;padding:0;background:transparent;color:var(--archive-ink);border-bottom:1px solid var(--archive-line)}
+body.ibun-page > header>div{max-width:1320px;margin:0 auto;padding:14px 32px 12px;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+body.ibun-page .brand{font-family:var(--jp-serif,"Yu Mincho",serif);font-size:20px;font-weight:500;color:var(--archive-ink);margin:0;text-decoration:none}
+body.ibun-page nav[aria-label="サイト全体"],body.public-page.bunsho .public-nav,body.bunsho .public-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:8px 0;background:transparent;border:0;color:var(--archive-green);font:14px/1.6 var(--jp-sans,system-ui,sans-serif);position:relative;z-index:4}
+body.ibun-page nav[aria-label="サイト全体"] a,body.public-page.bunsho .public-nav a,body.bunsho .public-nav a{display:inline-flex;align-items:center;min-height:40px;padding:0;color:var(--archive-green);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+body.ibun-page nav[aria-label="遺文集内メニュー"]{display:flex;flex-wrap:wrap;gap:8px 14px;padding:8px 0 2px;border-top:1px solid var(--archive-line);font-size:13px}
+body.ibun-page nav[aria-label="遺文集内メニュー"] a{display:inline-block;padding:5px 10px;border:1px solid var(--archive-line);border-radius:5px;background:var(--archive-paper);text-decoration:none}
+body.ibun-page main#main,body.public-page.bunsho main.public-main,body.bunsho main.public-main{max-width:1320px;margin:0 auto;padding:28px 32px 60px}
+body.ibun-page main#main>h1,body.public-page.bunsho main.public-main>header h1,body.bunsho main.public-main>header h1{margin:8px 0 20px}
+body.ibun-page .pane,body.ibun-page .note,body.ibun-page .group,body.ibun-page .result,body.public-page.bunsho .koden-unit,body.public-page.bunsho .month-article,body.bunsho .bunsho-toolbar,body.bunsho .toc-wrap,body.bunsho .entry,body.bunsho .unit,body.bunsho article{background:var(--archive-paper);border:1px solid var(--archive-line);border-radius:6px;box-shadow:none}
+body.ibun-page .pane,body.ibun-page .note,body.ibun-page .group,body.ibun-page .result{padding:18px}
+body.ibun-page .panes{gap:18px}
+body.ibun-page .panes.compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.ibun-page .modes{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+body.ibun-page .modes a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid var(--archive-line);border-radius:5px;background:var(--archive-paper);color:var(--archive-green);text-decoration:none}
+body.ibun-page .modes a[aria-current=page]{background:var(--archive-green-soft);font-weight:650}
+body.ibun-page .search{gap:8px;margin:18px 0}
+body.ibun-page .search input,body.ibun-page input,body.ibun-page select,body.ibun-page button{min-height:44px;border:1px solid #aeb9aa;border-radius:4px;background:var(--archive-paper);color:var(--archive-ink);font:inherit;padding:8px 12px}
+body.ibun-page .search button{background:var(--archive-green);color:white;border-color:var(--archive-green);cursor:pointer}
+body.ibun-page .original{font-family:var(--jp-serif,"Yu Mincho",serif)}
+body.ibun-page .edition,body.ibun-page .location,body.ibun-page small,body.ibun-page .small{color:var(--archive-muted)}
+body.ibun-page footer{max-width:1320px;margin:0 auto;padding:20px 32px;color:var(--archive-muted);font-size:14px}
+body.public-page.bunsho .public-main>header,body.bunsho .public-main>header{background:transparent;color:var(--archive-ink);padding:14px 0 18px;margin:0 0 18px;border-bottom:1px solid var(--archive-line)}
+body.public-page.bunsho .public-main>header h1,body.bunsho .public-main>header h1{margin:0 0 12px}
+body.public-page.bunsho .bunsho-status,body.bunsho .bunsho-status{background:#eee8d9;border-left:3px solid var(--archive-gold);border-radius:0;padding:10px 14px;color:var(--archive-ink);font-size:14px}
+body.public-page.bunsho .bunsho-toolbar,body.bunsho .bunsho-toolbar,body.bunsho .toc-wrap{padding:14px 16px;margin:14px 0 18px;background:var(--archive-paper);border:1px solid var(--archive-line);border-radius:6px}
+body.public-page.bunsho .reader-controls button,body.bunsho .reader-controls button,body.bunsho button{min-height:42px;border:1px solid #aeb9aa;border-radius:4px;background:var(--archive-paper);color:var(--archive-ink);padding:7px 12px;font:inherit}
+body.public-page.bunsho table,body.bunsho table{border-collapse:collapse;width:100%;background:var(--archive-paper)}
+body.public-page.bunsho th,body.public-page.bunsho td,body.bunsho th,body.bunsho td{border-bottom:1px solid var(--archive-line);padding:8px;vertical-align:top}
+.volume-toc-entry{margin:0 0 16px;padding:10px 14px;border:1px solid var(--archive-line);border-radius:5px;background:var(--archive-paper);font-size:14px}
+.volume-toc-entry a{color:var(--archive-green);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+body.ibun-page a:focus-visible,body.public-page.bunsho a:focus-visible,body.bunsho a:focus-visible{outline:3px solid #8b6238;outline-offset:2px}
+@media(max-width:720px){body.ibun-page > header>div{padding:12px 16px}body.ibun-page main#main,body.public-page.bunsho main.public-main,body.bunsho main.public-main{padding:18px 12px 42px}body.ibun-page .panes.compare{grid-template-columns:minmax(0,1fr)}body.ibun-page .pane,body.ibun-page .group,body.ibun-page .note{padding:14px}body.ibun-page footer{padding:18px 16px}}
+
+/* Continuous chapter and letter reading: no individual koma cards */
+.continuous-reading{margin:18px 0 28px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.continuous-reading .continuous-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+.continuous-reading .continuous-pair>div{min-width:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.continuous-reading h3{font-size:14px;font-weight:650;color:var(--archive-green);border-bottom:1px solid var(--archive-line);padding:0 0 8px;margin:0 0 14px}
+.continuous-reading pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:2.05;color:var(--archive-ink)}
+.continuous-reading .original pre{font-family:var(--jp-serif,"Yu Mincho",serif)}
+.letter-notes,.chapter-notes{margin:14px 0 24px;padding:10px 14px;background:transparent;border-top:1px solid var(--archive-line);border-bottom:1px solid var(--archive-line);font-size:13px}
+.letter-notes>summary,.chapter-notes>summary{cursor:pointer;color:var(--archive-green);font-weight:600}
+.koden-unit.unit-anchor{display:block;height:0;min-height:0;margin:0;padding:0;border:0;overflow:hidden}
+.bunsho-volume-old #main>article{display:block;margin:0;padding:18px 0;background:transparent;border:0;border-bottom:1px solid var(--archive-line);border-radius:0;box-shadow:none}
+.bunsho-volume-old #main>article>h2{display:none}
+.bunsho-volume-old #main>article>section{border:0;padding:4px 0;margin:0}
+.bunsho-volume-old #main>article .pair{gap:30px}
+.bunsho-volume-old #main>article .pair>div{padding:0;background:transparent;border:0;border-radius:0}
+.bunsho-volume-old #main>article .pair h3{border:0;padding:0;margin:0 0 8px}
+.bunsho-volume-old #main>article .ref{font-size:11px;margin:2px 0 5px}
+@media(max-width:720px){.continuous-reading .continuous-pair{grid-template-columns:1fr;gap:18px}.continuous-reading pre{font-size:16px;line-height:1.95}}
+.bunsho article section:empty{display:none}
+.koden-unit.unit-anchor{background:transparent;border:0;border-radius:0;box-shadow:none}

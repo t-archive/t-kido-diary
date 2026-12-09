@@ -1,0 +1,28 @@
+
+/* Shared site chrome: match the diary's calm green and warm-paper palette. */
+body>.site-header{background:#315c48;color:#fff;border-bottom:1px solid #284c3c;margin:0;padding:0;font-family:var(--jp-sans,system-ui,sans-serif)}
+.site-header__inner{max-width:1180px;margin:0 auto;padding:12px 24px 0}
+.site-header__brand{display:inline-block;color:#fff!important;text-decoration:none!important;font-family:var(--jp-serif,serif);font-size:clamp(19px,2.4vw,25px);font-weight:600;letter-spacing:.04em;line-height:1.5;padding:2px 0 8px}
+.site-header__nav{display:flex;flex-wrap:wrap;gap:2px 22px;align-items:center;margin:0;padding:0 0 10px}
+.site-header__nav a{display:inline-flex;align-items:center;min-height:38px;padding:2px 0;color:#fff!important;text-decoration:none!important;font-size:14px;border-bottom:2px solid transparent}
+.site-header__nav a:hover,.site-header__nav a:focus-visible{border-bottom-color:#dce8d9;text-decoration:none!important}
+.site-header__nav a[aria-current=page]{font-weight:700;border-bottom-color:#e5e9d7}
+.site-header__nav a:focus-visible,.site-header__brand:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.site-footer{max-width:none!important;margin:42px 0 0!important;padding:18px max(18px,calc((100vw - 1120px)/2)) 20px!important;background:#315c48;color:#fff;border-top:0!important;font-size:13px;line-height:1.75}
+.site-footer a{color:#fff!important;text-underline-offset:3px}
+.site-footer__links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.3);font-size:13px}
+.site-footer__links a{text-decoration:none}
+.site-footer__links a:hover{text-decoration:underline}
+.site-footer .copyright,.site-footer p{color:inherit}
+.site-footer small,.site-footer .ref{font-size:11px}
+@media(max-width:700px){.site-header__inner{padding:10px 16px 0}.site-header__nav{gap:0 14px}.site-header__nav a{font-size:13px;min-height:36px}.site-footer{padding:16px!important}.site-footer__links{gap:8px 14px}}
+
+/* Homepage */
+.home-main{max-width:1100px;padding-top:24px}
+.home-hero{display:grid;grid-template-columns:minmax(145px,230px) minmax(0,1fr);gap:clamp(18px,4vw,42px);align-items:center;padding:clamp(16px,3vw,28px);margin:4px 0 0;background:#e9eee7;border:1px solid #d6daca;border-radius:8px}
+.home-hero__portrait{display:flex;justify-content:center;align-items:center}.home-hero__portrait img{display:block;width:100%;max-width:210px;height:290px;object-fit:contain;background:#e5dfd0;border:1px solid #d6daca;border-radius:4px}
+.home-hero__copy h1{font:500 clamp(25px,3.5vw,36px)/1.45 var(--jp-serif,serif);color:#315c48;margin:0 0 12px}.home-hero__lead{font-size:18px;font-weight:650;color:#315c48;margin:0 0 8px}.home-hero__copy p:last-child{margin:0;color:#4f5e53;line-height:1.85}
+.home-photo-credit{font-size:10px;line-height:1.6;color:#737b72;margin:6px 2px 24px;text-align:right}
+.home-section{margin:28px 0 34px}.home-section>h2{font:600 22px/1.5 var(--jp-serif,serif);color:#315c48;border-bottom:2px solid #d6daca;padding:0 0 9px;margin:0 0 16px}
+.home-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.home-card{background:#fffdf8;border:1px solid #d6daca;border-radius:6px;padding:20px 22px}.home-card h3{margin:0 0 8px;color:#315c48;font:600 19px/1.55 var(--jp-serif,serif)}.home-card p{margin:0 0 12px;color:#5d675f;font-size:14px;line-height:1.75}.home-link-list{list-style:none;padding:0;margin:0}.home-link-list li{padding:8px 0;border-top:1px solid #e3e6dd}.home-link-list li a{font-weight:600;text-decoration:none}.home-link-list li small{display:block;color:#727b73;font-size:12px;line-height:1.55;margin-top:2px}.home-card--wide{margin:14px 0}.home-volume-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.home-volume-grid a{display:block;padding:11px 12px;text-align:center;background:#e8eee3;border:1px solid #d6daca;border-radius:4px;color:#315c48;text-decoration:none;font-weight:600}.home-volume-grid a:hover{background:#dfe9dd;border-color:#8fa58f}.home-main-link{display:inline-block;font-weight:600;margin-top:2px}.home-contact{margin:24px 0 0;font-size:14px}
+@media(max-width:680px){.home-main{padding-top:16px}.home-hero{grid-template-columns:112px minmax(0,1fr);gap:14px;padding:14px}.home-hero__portrait img{height:180px;max-width:112px}.home-hero__copy h1{font-size:22px}.home-hero__lead{font-size:15px}.home-hero__copy p:last-child{font-size:13px}.home-photo-credit{text-align:left}.home-cards{grid-template-columns:1fr}.home-card{padding:17px}.home-volume-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

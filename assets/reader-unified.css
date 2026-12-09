@@ -1,0 +1,18 @@
+/* 共通閲覧画面：日記の配色・余白に合わせる */
+.kido-reader-tools,.bunsho-reader-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px;margin:16px 0 18px;border:1px solid #dcded2;border-radius:7px;background:#fffdf8;color:#283b37}
+.kido-reader-tools label,.bunsho-reader-controls label{display:flex;align-items:center;gap:8px;font-size:14px}
+.kido-reader-tools select,.kido-reader-tools input,.kido-reader-tools button,.bunsho-reader-controls select,.bunsho-reader-controls input,.bunsho-reader-controls button{font:inherit;min-height:40px;border:1px solid #dcded2;border-radius:5px;background:#fffdf8;color:#283b37;padding:7px 10px}
+.kido-reader-tools input{min-width:min(280px,65vw);flex:1}
+.kido-reader-tools button,.bunsho-reader-controls button{background:#355d4c;color:white;border-color:#355d4c;cursor:pointer}
+.kido-reader-tools .view-switch{display:flex;flex-wrap:wrap;gap:6px}
+.kido-reader-tools .view-switch button[aria-pressed=true]{background:#355d4c;color:#fff}
+.kido-reader-tools .view-switch button[aria-pressed=false]{background:#fffdf8;color:#355d4c}
+.kido-reader-tools form{display:flex;flex:1;min-width:min(300px,100%);gap:8px;align-items:center}
+.kido-reader-tools .toc-shortcut{white-space:nowrap;color:#355d4c;font-weight:600}
+body.public-page .kido-reader-tools,body.ibun-page .kido-reader-tools{font-family:inherit}
+.kido-reader-tools~.koden-links,.kido-reader-tools~.modes{margin-top:12px}
+.kido-reader-toc{margin:18px 0;padding:16px;background:#fffdf8;border:1px solid #dcded2;border-radius:7px}
+.kido-reader-toc a{color:#355d4c}
+.kido-reader-toc li{margin:5px 0}
+.kido-reader-tools input:focus,.kido-reader-tools select:focus,.kido-reader-tools button:focus-visible{outline:2px solid #648a75;outline-offset:2px}
+@media(max-width:640px){.kido-reader-tools{display:grid;grid-template-columns:1fr}.kido-reader-tools form{min-width:0}.kido-reader-tools input{min-width:0;width:100%}.kido-reader-tools label{justify-content:space-between}}
