@@ -67,3 +67,54 @@ button,input,select,textarea {font-family:var(--jp-sans);}
 .bunsho-volume-switcher a[aria-current="page"]{background:var(--accent,#315c48);color:#fff}
 .bunsho-volume-switcher .volume-index-link{margin-right:4px;font-weight:650;background:transparent;text-decoration:underline}
 @media(max-width:640px){.bunsho-volume-switcher{margin:10px 10px 14px;padding:8px;gap:5px}.bunsho-volume-switcher a{padding:5px 7px;font-size:12px}}
+
+/* Ensure the anthology pages use exactly the same global header/footer as the rest of the site.
+   Legacy ibun.css and archive-unified.css contain broad header/footer selectors; these scoped
+   rules deliberately outrank those selectors while leaving anthology-local navigation untouched. */
+body.ibun-page > header.site-header{
+  display:block;width:100%;box-sizing:border-box;margin:0;padding:0;
+  background:#e4ebe1;color:#29483a;border-bottom:1px solid #cbd7c9;
+  font-family:var(--jp-sans,system-ui,sans-serif);position:relative;z-index:5;
+}
+body.ibun-page > header.site-header > .site-header__inner{
+  display:block;flex-direction:initial;align-items:initial;justify-content:initial;flex-wrap:initial;gap:0;
+  width:100%;max-width:1180px;box-sizing:border-box;margin:0 auto;padding:12px 24px 0;
+}
+body.ibun-page > header.site-header .site-header__brand{
+  display:inline-block;max-width:100%;color:#29483a!important;text-decoration:none!important;
+  font-family:var(--jp-serif,serif);font-size:clamp(19px,2.4vw,25px);font-weight:600;
+  letter-spacing:.04em;line-height:1.45;padding:2px 0 8px;overflow-wrap:anywhere;
+}
+body.ibun-page > header.site-header .site-header__nav{
+  display:flex;flex-wrap:wrap;gap:2px 22px;align-items:center;width:100%;min-width:0;
+  margin:0;padding:0 0 9px;background:transparent;border:0;
+  font:14px/1.45 var(--jp-sans,system-ui,sans-serif);position:static;
+}
+body.ibun-page > header.site-header .site-header__nav a{
+  display:inline-flex;align-items:center;justify-content:flex-start;min-height:38px;max-width:100%;
+  padding:2px 0;color:#315c48!important;text-decoration:none!important;font-size:14px;line-height:1.45;
+  white-space:normal;overflow-wrap:anywhere;border-bottom:2px solid transparent;
+}
+body.ibun-page > header.site-header .site-header__nav a:hover,
+body.ibun-page > header.site-header .site-header__nav a:focus-visible{border-bottom-color:#78917c;text-decoration:none!important;}
+body.ibun-page > header.site-header .site-header__nav a[aria-current=page]{font-weight:700;border-bottom-color:#78917c;}
+body.ibun-page > footer.site-footer{
+  display:block;width:100%;max-width:none!important;box-sizing:border-box;margin:42px 0 0!important;
+  padding:18px max(18px,calc((100vw - 1120px)/2)) 20px!important;
+  background:#e8eee5;color:#3f5146;border:0!important;border-top:1px solid #cbd7c9!important;
+  font-family:var(--jp-sans,system-ui,sans-serif);font-size:13px;line-height:1.75;overflow-wrap:anywhere;
+}
+body.ibun-page > footer.site-footer a{color:#315c48!important;text-underline-offset:3px;overflow-wrap:anywhere;}
+body.ibun-page > footer.site-footer .site-footer__links{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;width:100%;min-width:0;
+  margin-top:12px;padding-top:10px;border-top:1px solid #cbd7c9;font-size:13px;
+}
+body.ibun-page > footer.site-footer .site-footer__links a{text-decoration:none;}
+@media(max-width:700px){
+  body.ibun-page > header.site-header > .site-header__inner{padding:10px 16px 0;}
+  body.ibun-page > header.site-header .site-header__brand{font-size:20px;padding-bottom:7px;}
+  body.ibun-page > header.site-header .site-header__nav{gap:0 14px;padding-bottom:8px;}
+  body.ibun-page > header.site-header .site-header__nav a{font-size:13px;min-height:36px;}
+  body.ibun-page > footer.site-footer{padding:16px!important;margin-top:28px!important;font-size:12px;}
+  body.ibun-page > footer.site-footer .site-footer__links{gap:8px 14px;font-size:12px;}
+}
