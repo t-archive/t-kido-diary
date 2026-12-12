@@ -1,28 +1,67 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>木戸孝允文書｜巻を選ぶ｜木戸孝允デジタル史料館</title>
-<meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="../assets/japanese-fonts.css"><link rel="stylesheet" href="../assets/site-chrome.css">
-<style>
-main{max-width:980px;margin:0 auto;padding:30px 20px 56px;color:var(--ink,#29352c)}
-.volume-intro{color:var(--muted,#687267);margin:0 0 22px}
-.volume-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.volume-card{display:block;padding:20px;border:1px solid var(--line,#d8dfd2);border-radius:9px;background:var(--paper,#fffdf8);color:var(--accent,#315c48);text-decoration:none;font-weight:650;transition:background .15s,border-color .15s}
-.volume-card:hover{background:var(--soft,#edf2e9);border-color:var(--accent,#315c48)}
-.volume-card small{display:block;margin-top:7px;color:var(--muted,#687267);font-weight:400}
-@media(max-width:640px){main{padding:22px 14px 40px}.volume-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.volume-card{padding:15px 12px}}
-</style></head><body class="site-layout">
-<header class="site-header"><div class="site-header__inner"><a class="site-header__brand" href="../index.html">木戸孝允デジタル史料館</a><nav class="site-header__nav" aria-label="サイト全体"><a href="../index.html">トップページ</a><a href="../reader.html">日記</a><a href="../ibun/index.html">遺文集</a><a href="index.html" aria-current="page">文書</a><a href="../koden-v01/index.html">木戸公伝</a><a href="../about.html">サイトについて</a></nav></div></header>
-<main><h1>木戸孝允文書</h1><p class="volume-intro">閲覧する巻を選んでください。各巻の書簡目次から本文へ移動できます。</p><div class="volume-grid">
-<a class="volume-card" href="../bunsho-v01/index.html">第1巻<small>書簡目次・本文を読む　›</small></a>
-<a class="volume-card" href="../bunsho-v02/index.html">第2巻<small>書簡目次・本文を読む　›</small></a>
-<a class="volume-card" href="../bunsho-v03/index.html">第3巻<small>書簡目次・本文を読む　›</small></a>
-<a class="volume-card" href="../bunsho-v04/index.html">第4巻<small>書簡目次・本文を読む　›</small></a>
-<a class="volume-card" href="../bunsho-v05/index.html">第5巻<small>書簡目次・本文を読む　›</small></a>
-<a class="volume-card" href="../bunsho-v06/index.html">第6巻<small>書簡目次・本文を読む　›</small></a>
-</div></main>
-
-<footer class="site-footer"><div class="site-footer__inner"><nav class="site-footer__links" aria-label="サイト情報"><a href="../about.html">本サイトについて</a><a href="../about.html#contact">お問い合わせ</a></nav><a class="site-footer__copyright" href="../about.html#copyright">© 2026 AR</a></div></footer>
-</body></html>
+<meta content="木戸孝允文書全6巻の書簡を、原文と現代語訳で閲覧できます。各巻の目次から書簡を選べます。" name="description"/>
+<meta content="noindex,nofollow" name="robots"/>
+<link href="../assets/favicon.svg" rel="icon"/>
+<link href="../assets/public.css" rel="stylesheet"/>
+<link href="../assets/japanese-fonts.css" rel="stylesheet"/>
+<link href="../assets/site-chrome.css" rel="stylesheet"/>
+<style id="site-unified-background">html,body{background-color:#faf9f5!important}
+body.site-layout{font-family:var(--jp-sans,"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif)!important;font-size:16px!important;line-height:1.9}
+body.site-layout h1,body.site-layout h2,body.site-layout h3,body.site-layout h4{font-family:var(--jp-serif,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif)!important;font-weight:600}
+body.site-layout h1{font-size:clamp(28px,3vw,36px)!important;line-height:1.5!important}
+body.site-layout h2{font-size:23px!important;line-height:1.6!important}
+body.site-layout h3{font-size:19px!important;line-height:1.6!important}
+body.site-layout h4{font-size:17px!important;line-height:1.6!important}
+body.site-layout :is(.month-text,.source-text,.original pre,.translation pre,.text.original,.text.translation,.continuous-reading pre,.koden-continuous pre,.pane pre,.feature-prose,.feature-source pre){font-family:var(--jp-serif,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif)!important;font-size:19px!important;line-height:1.95!important}
+body.site-layout table{font-family:var(--jp-sans,"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif)!important;font-size:13px!important;line-height:1.7!important}
+body.site-layout :is(.ref,.source,.method,.location,.status,.edition,.public-edition,.month-meta,.month-grid small,.site-footer small,.caption,.credit){font-size:12px!important;line-height:1.65!important}
+@media(max-width:700px){body.site-layout h1{font-size:26px!important}body.site-layout h2{font-size:21px!important}body.site-layout h3{font-size:18px!important}body.site-layout h4{font-size:16px!important}body.site-layout :is(.month-text,.source-text,.original pre,.translation pre,.text.original,.text.translation,.continuous-reading pre,.koden-continuous pre,.pane pre,.feature-prose,.feature-source pre){font-size:18px!important}}</style></head>
+<body class="public-page site-layout">
+<header class="site-header">
+<div class="site-header__inner">
+<a class="site-header__brand" href="../index.html">木戸孝允デジタル史料館</a>
+<nav aria-label="サイト全体" class="site-header__nav">
+<a href="../index.html">トップページ</a>
+<a href="../reader.html">日記</a><a href="../search.html">横断検索</a>
+<a href="../ibun/index.html">遺文集</a>
+<a aria-current="page" href="index.html">文書</a>
+<a href="../koden-v01/index.html">木戸公伝</a>
+<a href="../ryakuden/index.html">略伝</a><a href="../about.html">サイトについて</a>
+</nav>
+</div>
+</header>
+<main class="public-main home-main">
+<section aria-labelledby="bunsho-title" class="home-section">
+<h1 id="bunsho-title">木戸孝允文書</h1>
+<p>閲覧する巻を選んでください。各巻の書簡目次から、年代・宛先を確認して個別の書簡を読むことができます。</p>
+<div class="home-card home-card--wide">
+<h2>収録巻</h2>
+<p>全6巻の書簡を原文・現代語訳で閲覧できます。</p>
+<div aria-label="巻を選択" class="home-volume-grid">
+<a href="../bunsho-v01/index.html">第1巻 <span aria-hidden="true">›</span></a>
+<a href="../bunsho-v02/index.html">第2巻 <span aria-hidden="true">›</span></a>
+<a href="../bunsho-v03/index.html">第3巻 <span aria-hidden="true">›</span></a>
+<a href="../bunsho-v04/index.html">第4巻 <span aria-hidden="true">›</span></a>
+<a href="../bunsho-v05/index.html">第5巻 <span aria-hidden="true">›</span></a>
+<a href="../bunsho-v06/index.html">第6巻 <span aria-hidden="true">›</span></a>
+</div>
+</div>
+<div class="home-card home-card--wide recipient-filter-card"><h2>宛先から探す</h2><p>巻を問わず、宛先から全書簡を絞り込めます。</p><a class="home-button" href="recipients.html">全巻から宛先で探す ›</a></div></section>
+</main>
+<footer class="site-footer">
+<div class="site-footer__inner">
+<nav aria-label="サイト情報" class="site-footer__links">
+<a href="../about.html">本サイトについて</a>
+<a href="../about.html#contact">お問い合わせ</a>
+</nav>
+<a class="site-footer__copyright" href="../about.html#copyright">© 2026 AR</a>
+</div>
+</footer>
+</body>
+</html>

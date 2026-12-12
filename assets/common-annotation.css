@@ -1,0 +1,2 @@
+/* R63: common editorial annotation presentation */
+.kido-common-note{display:inline;white-space:normal}.kido-common-note__button{display:inline-block;vertical-align:baseline;border:0;background:transparent;color:inherit;cursor:pointer;padding:0 .15em;font:inherit;line-height:1.2}.kido-common-note__button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.kido-common-note__panel{display:inline;white-space:pre-wrap;font-size:.9em;padding:.15em .35em;border:1px solid currentColor;border-radius:.25em}.kido-common-note__panel[hidden]{display:none!important}

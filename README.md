@@ -1,1 +1,0 @@
-# t-kido-diary

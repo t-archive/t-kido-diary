@@ -1,6 +1,6 @@
 
 /* Kido Bunsho visual alignment with the diary's public.css system */
-.bunsho{--bg:#f3f0e8;--paper:#fffdf8;--ink:#283b37;--muted:#6c746c;--line:#dcded2;--accent:#355d4c;--soft:#e8eee3;--warn:#88612b;--warnbg:#f7efde}
+.bunsho{--bg:#faf9f5;--paper:#fffdf8;--ink:#283b37;--muted:#6c746c;--line:#dcded2;--accent:#355d4c;--soft:#e8eee3;--warn:#88612b;--warnbg:#f7efde}
 .bunsho .public-main{max-width:1320px;padding-top:24px}
 .bunsho header{padding:18px 0 20px;border-bottom:1px solid var(--line);margin-bottom:18px}
 .bunsho header>p:first-child{margin:0 0 6px;color:var(--accent);font-size:12px;letter-spacing:.08em;font-weight:650}

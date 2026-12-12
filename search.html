@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow"><title>サイト横断検索｜木戸孝允デジタル史料館</title>
+<meta name="description" content="木戸孝允日記・遺文集・文書・松菊木戸公伝・木戸松菊略伝をまとめて検索できます。">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/public.css"><link rel="stylesheet" href="assets/japanese-fonts.css"><link rel="stylesheet" href="assets/site-chrome.css">
+
+<style>
+.search-main{max-width:1120px;margin:0 auto;padding:28px 24px 56px;min-height:65vh;box-sizing:border-box}
+.search-panel{background:#fffdf8;border:1px solid #d6daca;border-radius:8px;padding:22px;margin:18px 0}
+.cross-form{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:10px;align-items:end}
+.cross-form label{display:block;color:#315c48;font-weight:650;font-size:14px}.cross-form input,.cross-form select{display:block;width:100%;min-height:44px;margin-top:6px;padding:9px 12px;border:1px solid #cbd3c5;border-radius:5px;background:#fff;color:#283b37;font:inherit;box-sizing:border-box}
+.cross-form button{min-height:44px;border:1px solid #315c48;border-radius:5px;padding:8px 22px;background:#315c48;color:#fff;font:inherit;font-weight:650;cursor:pointer}
+.search-status{color:#626b63;font-size:14px;margin:16px 0}.search-results{display:grid;gap:12px}.search-result{background:#fffdf8;border:1px solid #d6daca;border-radius:7px;padding:16px 18px}.result-meta{color:#68746a;font-size:12px;margin-bottom:5px}.search-result h2{font-size:18px;line-height:1.55;margin:0 0 8px;font-weight:650}.search-result h2 a{color:#315c48;text-decoration:none}.search-result h2 a:hover{text-decoration:underline}.result-excerpt{color:#39453f;font-size:14px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.result-excerpt mark{background:#f4e7a8;color:inherit;padding:0 1px}.result-empty{color:#626b63;padding:26px;text-align:center;background:#fffdf8;border:1px solid #d6daca;border-radius:7px}
+@media(max-width:680px){.search-main{padding:18px 14px 40px}.search-panel{padding:16px}.cross-form{grid-template-columns:1fr}.cross-form button{width:100%}.search-result{padding:14px}}
+</style><style id="site-unified-background">html,body{background-color:#faf9f5!important}
+body.site-layout{font-family:var(--jp-sans,"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif)!important;font-size:16px!important;line-height:1.9}
+body.site-layout h1,body.site-layout h2,body.site-layout h3,body.site-layout h4{font-family:var(--jp-serif,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif)!important;font-weight:600}
+body.site-layout h1{font-size:clamp(28px,3vw,36px)!important;line-height:1.5!important}
+body.site-layout h2{font-size:23px!important;line-height:1.6!important}
+body.site-layout h3{font-size:19px!important;line-height:1.6!important}
+body.site-layout h4{font-size:17px!important;line-height:1.6!important}
+body.site-layout :is(.month-text,.source-text,.original pre,.translation pre,.text.original,.text.translation,.continuous-reading pre,.koden-continuous pre,.pane pre,.feature-prose,.feature-source pre){font-family:var(--jp-serif,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif)!important;font-size:19px!important;line-height:1.95!important}
+body.site-layout table{font-family:var(--jp-sans,"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif)!important;font-size:13px!important;line-height:1.7!important}
+body.site-layout :is(.ref,.source,.method,.location,.status,.edition,.public-edition,.month-meta,.month-grid small,.site-footer small,.caption,.credit){font-size:12px!important;line-height:1.65!important}
+@media(max-width:700px){body.site-layout h1{font-size:26px!important}body.site-layout h2{font-size:21px!important}body.site-layout h3{font-size:18px!important}body.site-layout h4{font-size:16px!important}body.site-layout :is(.month-text,.source-text,.original pre,.translation pre,.text.original,.text.translation,.continuous-reading pre,.koden-continuous pre,.pane pre,.feature-prose,.feature-source pre){font-size:18px!important}}</style></head><body class="public-page site-layout">
+<header class="site-header"><div class="site-header__inner"><a class="site-header__brand" href="index.html">木戸孝允デジタル史料館</a><nav class="site-header__nav" aria-label="サイト全体"><a href="index.html">トップページ</a><a href="reader.html">日記</a><a href="search.html" aria-current="page">横断検索</a><a href="ibun/index.html">遺文集</a><a href="bunsho/index.html">文書</a><a href="koden-v01/index.html">木戸公伝</a><a href="ryakuden/index.html">略伝</a><a href="about.html">サイトについて</a></nav></div></header>
+<main class="search-main"><h1>サイト横断検索</h1><p>日記・遺文集・文書・木戸公伝・木戸松菊略伝をまとめて検索できます。</p>
+<section class="search-panel"><form class="cross-form" id="cross-form"><label>検索語<input id="cross-query" type="search" placeholder="人名・地名・年月日・本文など" autocomplete="off" required></label><label>検索対象<select id="cross-scope"><option value="all">すべての資料</option><option value="diary">木戸孝允日記</option><option value="ibun">木戸孝允遺文集</option><option value="bunsho">木戸孝允文書</option><option value="koden">松菊木戸公伝</option><option value="ryakuden">木戸松菊略伝</option></select></label><button type="submit">検索</button></form><p class="search-status" id="cross-status" role="status">検索語を入力してください。</p></section>
+<div class="search-results" id="cross-results" aria-live="polite"></div><button id="cross-more" type="button" hidden>さらに表示</button><noscript>サイト横断検索にはJavaScriptが必要です。</noscript></main>
+<footer class="site-footer"><div class="site-footer__inner"><nav class="site-footer__links" aria-label="サイト情報"><a href="about.html">本サイトについて</a><a href="about.html#contact">お問い合わせ</a></nav><a class="site-footer__copyright" href="about.html#copyright">© 2026 AR</a></div></footer>
+<script defer src="assets/site-search.js"></script></body></html>
