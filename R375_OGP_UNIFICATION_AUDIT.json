@@ -1,0 +1,27 @@
+{
+  "version": "R375",
+  "purpose": "All public HTML pages use one shared pine-and-chrysanthemum OGP image.",
+  "ogp_url": "https://t-archive.github.io/t-kido-diary/assets/ogp-common.png",
+  "file": "site/assets/ogp-common.png",
+  "dimensions": "1200x630",
+  "portrait": "User-supplied original photo; no AI generation, retouching, recoloring, or cropping; aspect-ratio-preserving scaling only.",
+  "html_files": 3788,
+  "site_verification_file": "google4e3262b545c9214a.html (left untouched)",
+  "pages_with_common_og_image": 3787,
+  "pages_with_common_twitter_image": 3787,
+  "pages_with_common_alt_text": 3787,
+  "structured_data_image_references": 16,
+  "old_ogp_variants_removed": 6,
+  "remaining_ogp_asset_files": [
+    "ogp-common.png"
+  ],
+  "old_variant_references_in_pages": 0,
+  "page_specific_titles_and_descriptions_changed": 0,
+  "body_changes": 0,
+  "missing_ogp_tags": 0,
+  "incorrect_ogp_urls": 0,
+  "incorrect_structured_data_images": 0,
+  "all_original_page_body_content_unchanged": true,
+  "zip_integrity": "passed",
+  "image_sha256": "7711d9d22c2bb07dbcc9854d7f4585c9133ef7f95ef2818c812d7750c6fdd18e"
+}

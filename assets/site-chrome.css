@@ -250,3 +250,8 @@ body.site-layout main :is(.kido-reader-tools form,.diary-search-form,.bunsho-too
  body.site-layout.bunsho main.public-main,
  body.site-layout main.public-main:has(>details.toc-group){padding:16px 12px 42px!important}
 }
+
+/* R348: same buttons as volume choices, descriptions stay inside the links. */
+.home-volume-grid.home-entry-grid{grid-template-columns:1fr}
+.home-volume-grid.home-entry-grid a small{display:block;font-weight:400;font-size:12px;line-height:1.6;margin-top:4px;color:#4a6556}
+#cross-results mark{background:#ffe596;color:#26392c;padding:0;border-radius:2px}

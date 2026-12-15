@@ -16,3 +16,19 @@ body.public-page .kido-reader-tools,body.ibun-page .kido-reader-tools{font-famil
 .kido-reader-toc li{margin:5px 0}
 .kido-reader-tools input:focus,.kido-reader-tools select:focus,.kido-reader-tools button:focus-visible{outline:2px solid #648a75;outline-offset:2px}
 @media(max-width:640px){.kido-reader-tools{display:grid;grid-template-columns:1fr}.kido-reader-tools form{min-width:0}.kido-reader-tools input{min-width:0;width:100%}.kido-reader-tools label{justify-content:space-between}}
+
+/* Respect the display control even where historic layout rules set display explicitly. */
+.continuous-pair .original[hidden],.continuous-pair .translation[hidden],main .pair .original[hidden],main .pair .translation[hidden],.panes>.pane[hidden]{display:none!important}
+html[data-reader-view="original"] .panes.compare,html[data-reader-view="translation"] .panes.compare,html[data-reader-view="original"] main .pair,html[data-reader-view="translation"] main .pair{grid-template-columns:minmax(0,1fr)!important}
+
+/* R356: compact links to corresponding original frames */
+.reader-frame-links{font-size:.8em;margin:.45em 0;line-height:1.7}.reader-frame-links a{white-space:nowrap;margin-right:.4em}
+
+/* R374: Bunsho-only reader consistency. Keep individual source units and IDs. */
+body.bunsho.site-layout main .bunsho-frame-links{font-size:var(--type-meta,12px)!important;line-height:1.7;margin:.45em 0;color:#626b63}
+body.bunsho.site-layout main .bunsho-frame-links a{color:#315c48;white-space:nowrap;margin-right:.4em}
+body.bunsho.site-layout main :is(.letter-article,.frontmatter-article) :is(.pair,.continuous-pair){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body.bunsho.site-layout main :is(.letter-article,.frontmatter-article) :is(.pair,.continuous-pair)>div{min-width:0;box-sizing:border-box;padding:15px;border:1px solid #d6daca;border-radius:5px;background:#fffdf8}
+html[data-reader-view="original"] body.bunsho.site-layout main :is(.pair,.continuous-pair),html[data-reader-view="translation"] body.bunsho.site-layout main :is(.pair,.continuous-pair){grid-template-columns:minmax(0,1fr)!important}
+body.bunsho.site-layout [hidden]{display:none!important}
+@media(max-width:720px){body.bunsho.site-layout main :is(.letter-article,.frontmatter-article) :is(.pair,.continuous-pair){grid-template-columns:minmax(0,1fr);gap:10px}body.bunsho.site-layout main :is(.letter-article,.frontmatter-article) :is(.pair,.continuous-pair)>div{padding:12px}}

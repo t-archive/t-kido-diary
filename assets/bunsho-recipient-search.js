@@ -25,11 +25,11 @@ const PEOPLE=[
  {name:'山県有朋',kana:'やまがたありとも',aliases:['山県有朋','山縣狂介']},
  {name:'三条実美',kana:'さんじょうさねとみ',aliases:['三条実美','条実美','條實美']},
  {name:'久坂玄瑞',kana:'くさかげんずい',aliases:['久坂玄瑞','久坂義助','久坂儀助']},
- {name:'大村益次郎',kana:'おおむらますじろう',aliases:['大村益次郎']},
+ {name:'大村益次郎',kana:'おおむらますじろう',aliases:['大村益次郎','村田蔵六']},
  {name:'品川弥二郎',kana:'しながわやじろう',aliases:['品川弥二郎']},
  {name:'杉孫七郎',kana:'すぎまごしちろう',aliases:['杉孫七郎']}
 ];
-const norm=s=>String(s||'').normalize('NFKC').replace(/[　\s]+/g,'').replace(/[髙高]/g,'高').replace(/[邊辺边]/g,'辺').replace(/[瀨瀬]/g,'瀬').replace(/[齋斎]/g,'斎').replace(/[齊斉]/g,'斉').replace(/[德徳]/g,'徳').replace(/[藏蔵]/g,'蔵').replace(/[郞郎]/g,'郎').replace(/實/g,'実').replace(/條/g,'条').replace(/縣/g,'県').replace(/彌/g,'弥').toLowerCase();
+const norm=s=>String(s||'').normalize('NFKC').replace(/[　\s]+/g,'').replace(/[髙高]/g,'高').replace(/[邊辺边]/g,'辺').replace(/[瀨瀬]/g,'瀬').replace(/[齋斎]/g,'斎').replace(/[齊斉]/g,'斉').replace(/[德徳]/g,'徳').replace(/[藏蔵]/g,'蔵').replace(/[郞郎]/g,'郎').replace(/實/g,'実').replace(/條/g,'条').replace(/縣/g,'県').replace(/彌/g,'弥').replace(/樓/g,'楼').replace(/衞/g,'衛').toLowerCase();
 const aliasKey=name=>norm(name).replace(/宛$/,'');
 for(const p of PEOPLE){p.keys=new Set([p.name,...p.aliases].map(aliasKey));}
 // 「門脇重綾宛（木戸孝允・伊藤博文連署」は伊藤宛として扱わない。
