@@ -1,0 +1,28 @@
+
+.shokiku-main{max-width:1180px;margin:0 auto;padding:28px 28px 54px;box-sizing:border-box}
+.shokiku-heading{padding:10px 0 18px;margin:0 0 16px;border-bottom:1px solid #d6daca}
+.shokiku-heading .eyebrow{margin:0 0 4px;color:#626b63;font-size:13px}
+.shokiku-heading h1{font:500 clamp(25px,3vw,32px)/1.6 var(--jp-serif,serif);color:#283b37;margin:0 0 8px}
+.shokiku-heading .status-line{color:#626b63;font-size:13px;margin:6px 0 0}
+.shokiku-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:12px 0 18px;padding:10px 14px;background:#fffdf8;border:1px solid #d6daca;border-radius:6px;font-size:13px}
+.shokiku-tools a{color:#315c48;font-weight:600}.shokiku-tools .frame-ref{color:#626b63}
+.shokiku-view-tools{display:flex;align-items:center;gap:10px;margin:12px 0 16px;padding:10px 14px;background:#fffdf8;border:1px solid #d6daca;border-radius:6px}
+.shokiku-view-tools label{font-size:14px}.shokiku-view-tools select{min-height:40px;padding:6px 10px;border:1px solid #cbd3c5;border-radius:5px;background:#fffdf8;font:inherit}
+.shokiku-article{margin:18px 0 26px;padding:22px 24px;background:#fffdf8;border:1px solid #d6daca;border-radius:7px}
+.shokiku-article .continuous-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.shokiku-article .pane{min-width:0;padding:15px;border:1px solid #d6daca;border-radius:5px;background:#fffdf8}
+.shokiku-article h2{font:650 14px/1.6 var(--jp-sans,sans-serif);color:#315c48;border-bottom:1px solid #d6daca;padding-bottom:7px;margin:0 0 12px}
+.shokiku-article pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;margin:0;color:#283b37;font:19px/1.95 var(--jp-serif,serif)}
+.shokiku-article .translation pre{font-family:var(--jp-serif,serif)}
+.shokiku-article .pane .kido-common-note{display:inline-block;margin-top:12px}
+.editorial-note{margin:14px 0;padding:13px 16px;background:#f0f2eb;border-left:3px solid #9aaa94;color:#4e5b51;border-radius:4px}
+.editorial-note h3{margin:0 0 5px;font-size:13px;color:#315c48}.editorial-note p{margin:0;font-size:13px;line-height:1.75}
+.hold-link,.page-credit{font-size:12px;color:#626b63;line-height:1.75}.hold-link a,.page-credit a{color:#315c48}
+.shokiku-pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 24px}
+.shokiku-pager a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px 14px;border:1px solid #d6daca;border-radius:5px;background:#e8eee3;color:#315c48;text-decoration:none;font-weight:600}
+.shokiku-index-main .intro{padding:16px 19px;margin:16px 0;background:#fffdf8;border:1px solid #d6daca;border-radius:7px}
+.shokiku-index-main .intro p{margin:5px 0}.shokiku-index-list{list-style:none;margin:14px 0 30px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.shokiku-index-list li{min-width:0}.shokiku-index-list a{display:block;height:100%;box-sizing:border-box;padding:10px 13px;border:1px solid #d6daca;border-radius:5px;background:#fffdf8;color:#315c48;text-decoration:none;font-size:14px;line-height:1.65}
+.shokiku-index-list a:hover{background:#e8eee3;border-color:#9aaa94}.shokiku-index-list small{display:block;color:#626b63;font-size:12px}.shokiku-list-search{display:flex;gap:8px;max-width:620px;margin:16px 0}.shokiku-list-search input{flex:1;min-width:0;min-height:42px;padding:8px 12px;border:1px solid #cbd3c5;border-radius:5px;background:#fffdf8;font:inherit}
+.shokiku-frame-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shokiku-frame{padding:15px 17px;background:#fffdf8;border:1px solid #d6daca;border-radius:6px;scroll-margin-top:16px}.shokiku-frame h2{font:600 17px/1.55 var(--jp-serif,serif);margin:0 0 6px;color:#315c48}.shokiku-frame p{margin:5px 0;font-size:13px;line-height:1.75}.shokiku-frame ul{margin:8px 0 0;padding-left:1.4em}.shokiku-frame li{font-size:12px;line-height:1.7;margin:4px 0}
+@media(max-width:700px){.shokiku-main{padding:20px 14px 38px}.shokiku-article{padding:15px 13px}.shokiku-article .continuous-pair{grid-template-columns:1fr;gap:10px}.shokiku-article .pane{padding:12px}.shokiku-article pre{font-size:18px}.shokiku-index-list,.shokiku-frame-list{grid-template-columns:1fr}.shokiku-index-list{gap:7px}.shokiku-pager a{flex:1 1 30%}}
