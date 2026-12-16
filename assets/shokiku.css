@@ -26,3 +26,12 @@
 .shokiku-index-list a:hover{background:#e8eee3;border-color:#9aaa94}.shokiku-index-list small{display:block;color:#626b63;font-size:12px}.shokiku-list-search{display:flex;gap:8px;max-width:620px;margin:16px 0}.shokiku-list-search input{flex:1;min-width:0;min-height:42px;padding:8px 12px;border:1px solid #cbd3c5;border-radius:5px;background:#fffdf8;font:inherit}
 .shokiku-frame-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shokiku-frame{padding:15px 17px;background:#fffdf8;border:1px solid #d6daca;border-radius:6px;scroll-margin-top:16px}.shokiku-frame h2{font:600 17px/1.55 var(--jp-serif,serif);margin:0 0 6px;color:#315c48}.shokiku-frame p{margin:5px 0;font-size:13px;line-height:1.75}.shokiku-frame ul{margin:8px 0 0;padding-left:1.4em}.shokiku-frame li{font-size:12px;line-height:1.7;margin:4px 0}
 @media(max-width:700px){.shokiku-main{padding:20px 14px 38px}.shokiku-article{padding:15px 13px}.shokiku-article .continuous-pair{grid-template-columns:1fr;gap:10px}.shokiku-article .pane{padding:12px}.shokiku-article pre{font-size:18px}.shokiku-index-list,.shokiku-frame-list{grid-template-columns:1fr}.shokiku-index-list{gap:7px}.shokiku-pager a{flex:1 1 30%}}
+
+/* Bilingual original / modern-Japanese item titles */
+.shokiku-heading h1 .shokiku-title-original{display:inline}
+.shokiku-heading h1 .shokiku-title-separator{color:#8a9388;font-weight:400}
+.shokiku-heading h1 .shokiku-title-translation{font-weight:500}
+.shokiku-index-list a .shokiku-index-original{display:block;font-family:var(--jp-serif,serif);font-weight:600;color:#283b37}
+.shokiku-index-list a .shokiku-index-translation{display:block;font-size:13px;color:#315c48}
+.shokiku-index-list a .shokiku-index-translation:before{content:"現代語訳：";font-size:11px;color:#68736a}
+@media(max-width:700px){.shokiku-heading h1{line-height:1.45}.shokiku-heading h1 .shokiku-title-separator{display:none}.shokiku-heading h1 .shokiku-title-original,.shokiku-heading h1 .shokiku-title-translation{display:block}.shokiku-heading h1 .shokiku-title-translation{font-size:.78em;color:#315c48}}
