@@ -16,6 +16,10 @@
    const o=pair.querySelector('.original'),t=pair.querySelector('.translation');
    if(o)o.hidden=(mode==='translation');if(t)t.hidden=(mode==='original');
   });
+  document.querySelectorAll('.remaining-pair').forEach(pair=>{
+   const o=pair.querySelector('.remaining-original'),t=pair.querySelector('.remaining-modern');
+   if(o)o.hidden=(mode==='translation');if(t)t.hidden=(mode==='original');
+  });
   panes.forEach(group=>{
    group.querySelectorAll(':scope > .pane').forEach(pane=>{
     const o=pane.classList.contains('original')||!!pane.querySelector('.text.original,[data-text="original"]');
