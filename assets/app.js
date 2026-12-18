@@ -30,21 +30,18 @@ function headnotePresentation(value) {
   }
   return text.replace(/(?:欄外)?頭注(?:には|では|に)[、]?/g,'\n〔原注：鼇頭〕').replace(/([^\n])〔原注：鼇頭〕/g,'$1\n〔原注：鼇頭〕');
 }
-function readingText(text) {
-  const notes = [];
-  const display = headnotePresentation(text).replace(/〔[^〔〕]*〕/g, annotation => {
-    if (!/校訂注\s*[A-Z]\d+|保留|未確定|HOLD/.test(annotation)) return annotation;
-    const note = annotation.slice(1,-1)
-      .replace(/(?:別解は)?校訂注\s*[A-Z]\d+参照[。]?/g,'')
-      .replace(/HOLD(?:を)?継続[。]?/g,'')
-      .replace(/歌の現代語訳は保留/g,'この歌は原文を掲載しています。意味の解釈は確定していません')
-      .replace(/読解保留/g,'この箇所の読みは確定していません')
-      .replace(/語義未確定/g,'この語句の意味は確定していません')
-      .replace(/保留/g,'未確定');
-    notes.push({original:annotation,note});
-    return `〔注${notes.length}〕`;
-  });
-  return {text:display,notes};
+function readingText(text) { return {text:headnotePresentation(text),notes:[]}; }
+function briefLegacyNote(s,position=false){
+ s=String(s||'').trim().replace(/^〔|〕$/g,'').replace(/^(?:訳者説明|候補注|校訂注|訳注)[：:]\s*/,'').replace(/HOLD(?:を)?継続[。]?/g,'').replace(/HOLD/g,'未確定').replace(/(?:別解は)?校訂注\s*[A-Z]\d+参照[。]?/g,'').replace(/\b(?:BV\d+[-\w]*|R\d{2,}|V\d{2,})\b/g,'').trim();
+ if (/位置参照|訳出保留|訳出せず|訳出しない/.test(s)) return position?'訳文未掲載':'';
+ if (/OCR|line_index|一次校正|二次校正|照合済|構造記録|作業記録|次コマ|前コマ|重複認識|重複削除|原文表記を維持/.test(s))return '';
+ if(!position&&!/未確定|留保|保留|疑義|疑問|仮訳|仮読|別解|別読|矛盾|相違|欠字|欠文|欠損|誤読|可能性|不明/.test(s))return '';
+ if(!position&&!/「|『|／|\d|日付|人名|地名|主体|主語|続柄|人数|数量|欠字|欠損|欠文|意味|別解|別読/.test(s))return '';
+ return s.split(/(?<=。)|\n/).filter(Boolean).slice(0,2).join('').trim();
+}
+function legacyNote(s){
+ const w=el('span','kido-common-note'), b=el('button','kido-common-note__button','注'), p=el('span','kido-common-note__panel',s);
+ b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','作業者注を表示');p.hidden=true;w.append(b,p);return w;
 }
 function label(meta) { return meta.label ? readingText(meta.label).text : (meta.id === 'V1-T026-001' || meta.id === 'V1-T082-013' ? '原注独立単位・原注訳あり' : meta.id); }
 function focusAt(node) {
@@ -134,7 +131,7 @@ function tocList() {
   const i = list.findIndex(x => x.id === selected); listOffset = Math.max(0,Math.floor(i/pageSize)*pageSize);
   $('result-count').textContent = `${list.length.toLocaleString()}${kind === 'unit' ? '記事' : '半頁'} · 既存の収録順`; renderList();
 }
-function textBody(text, cls = 'body-text', words = [], tag = 'p') {
+function plainTextBody(text, cls = 'body-text', words = [], tag = 'p') {
   text = annotationText(text);
   const p = el(tag,cls);
   if (!words.length) { p.textContent = text; return p; }
@@ -144,6 +141,21 @@ function textBody(text, cls = 'body-text', words = [], tag = 'p') {
   for (const h of merged) { if (pos < h.start) p.append(el('span','',text.slice(pos,h.start))); p.append(el('mark','search-hit',text.slice(h.start,h.end))); pos = h.end; }
   if (pos < text.length) p.append(el('span','',text.slice(pos)));
   return p;
+}
+function textBody(text, cls='body-text', words=[], tag='p') {
+ text=String(text||'');const root=el(tag,cls);let from=0, found=false;
+ for(const m of text.matchAll(/〔[^〔〕\n]+〕/g)){
+  const q=m[0], body=q.slice(1,-1);
+  if(/^(?:原注|原刊注|原文空白|原本空白|割注|傍注|原割注|原頭注|原注訳|ママ)[：:・]/.test(body))continue;
+  if(!/判読|保留|留保|未確定|難読|仮訳|仮読|校訂注|OCR|HOLD/.test(body))continue;
+  found=true;if(m.index>from)root.append(plainTextBody(text.slice(from,m.index),'',words,'span'));
+  const n=briefLegacyNote(body,true);
+  if(n==='訳文未掲載')root.append(el('span','','〔訳文未掲載〕'));
+  else if(n)root.append(legacyNote(n));
+  from=m.index+q.length;
+ }
+ if(!found)return plainTextBody(text,cls,words,tag);
+ if(from<text.length)root.append(plainTextBody(text.slice(from),'',words,'span'));return root;
 }
 function modernText(text, cls, words, notes) {
   if (!notes) return textBody(text, cls, words);
@@ -158,25 +170,14 @@ function modernText(text, cls, words, notes) {
     if (start > pos) body.append(textBody(text.slice(pos,start),'',words,'span'));
     if (!chosen) break;
     body.append(textBody(chosen,'',words,'span'));
-    const note = el('span','name-note');
-    note.textContent = notes[chosen];
-    note.hidden = true;
-    const toggle = button('注', () => {
-      note.hidden = !note.hidden;
-      toggle.setAttribute('aria-expanded',String(!note.hidden));
-    }, 'name-toggle');
-    toggle.setAttribute('aria-label',chosen+'の表記について');
-    toggle.setAttribute('aria-expanded','false');
-    body.append(toggle,note);
+    const note=briefLegacyNote(notes[chosen]);if(note)body.append(legacyNote(note));
     pos = start + chosen.length;
   }
   return body;
 }
 function appendCollation(container, entries) {
-  if (!entries?.length) return;
-  container.append(disclosure('校記・注記範囲', box => {
-    for (const entry of entries) box.append(el('p', '', entry.text));
-  }));
+ const notes=(entries||[]).map(entry=>briefLegacyNote(entry.text)).filter(Boolean);
+ if(notes.length)container.append(legacyNote([...new Set(notes)].slice(0,2).join(' ')));
 }
 function sourceBlock(s, words) {
   const b = el('section','span-block'), p = el('div','source-location'), meta = pageById.get(s.ref);
@@ -194,10 +195,7 @@ function checkpointBlock(p, words, inline, nameNotes) {
     quote.append(el('summary','','対応する原文'),original); part.append(quote);
   }
   part.append(modernText(p.text, 'body-text cp-text', words, nameNotes));
-  if (p.note) {
-    const note = el('details', 'cp-note'), toggle = el('summary', '', '注');
-    toggle.setAttribute('aria-label','この訳の注を開閉'); note.append(toggle,el('p','',p.note)); part.append(note);
-  }
+  const brief=briefLegacyNote(p.note);if(brief)part.append(legacyNote(brief));
   return part;
 }
 function buildUnit(u,meta,words,checkpoint) {
@@ -205,29 +203,11 @@ function buildUnit(u,meta,words,checkpoint) {
   head.append(el('div','article-kicker',`${volumeNames[u.volume]}`),el('h2','',Array.from(title).length > 38 ? Array.from(title).slice(0,38).join('')+'…' : title));
   view.append(head);
   const notes = el('section','notes-area');
-  let readingNotes;
-  if (reading.notes.length) {
-    readingNotes = disclosure('本文の注記', box => {
-      reading.notes.forEach((n,i) => { const item=el('section'); item.id='reading-note-'+(i+1); item.append(el('h4','',`注${i+1}`),el('p','',n.note)); box.append(item); });
-    });
-    notes.append(readingNotes);
-  }
-  const originalNotes = u.source_notes.map(note => [note.source_quote || note.text, note.translation].filter(Boolean).join('　')).filter(Boolean);
-  const translatorNotes = (u.translator_notes || []).filter(note => !note.startsWith('〔原割注訳〕〔原注訳〕〔原頭注訳〕は'));
-  if (originalNotes.length || translatorNotes.length) {
-    notes.append(disclosure('原注・訳注', box => {
-      addNotes(box, '原注', originalNotes);
-      addNotes(box, '訳注', translatorNotes);
-    }));
-  }
-  if (u.hold || u.flags?.date_open || u.limits?.length) {
-    notes.append(disclosure('この記事の未確定事項', box => {
-      if (u.flags?.date_open) box.append(el('p', '', '日付は未確定です。'));
-      const issues = (u.hold_issues || []).filter(item => typeof item === 'string' && /[ぁ-龯]/.test(item));
-      if (u.hold && !issues.length && !u.limits?.length) issues.push('判読・解釈に未確定の箇所があります。');
-      for (const item of new Set([...issues, ...(u.limits || [])])) box.append(el('p', '', item));
-    }));
-  }
+  const translatorNotes=(u.translator_notes||[]).map(t=>briefLegacyNote(t)).filter(Boolean);
+  const holdNotes=(u.hold_issues||[]).filter(t=>typeof t==='string').map(t=>briefLegacyNote(t)).filter(Boolean);
+  const noteTexts=[...new Set([...translatorNotes,...holdNotes])];
+  if(u.flags?.date_open)noteTexts.unshift('日付未確定');
+  if(noteTexts.length)notes.append(legacyNote(noteTexts.slice(0,2).join(' ')));
   const cols = el('div','columns'), left = el('section','pane source-pane'), right = el('section','pane modern-pane');
   const ll = el('h3','pane-label','原 文'); left.append(ll); u.spans.forEach(s => left.append(sourceBlock(s,words)));
   const rl = el('h3','pane-label','現代語訳'); right.append(rl);
@@ -240,30 +220,25 @@ function buildUnit(u,meta,words,checkpoint) {
     }
   } else {
     const translated=el('div','body-text translation-body');
-    let offset=0;
-    for (const match of reading.text.matchAll(/〔注(\d+)〕/g)) {
-      translated.append(modernText(reading.text.slice(offset,match.index),'translation-run',words,u.name_notes));
-      const n=Number(match[1]);
-      const marker=button(`注${n}`,()=>readingNotes.openAndFocus('reading-note-'+n),'reading-note-link');
-      marker.setAttribute('aria-label',`注${n}：読みや意味の注記を確認`); translated.append(marker);offset=match.index+match[0].length;
-    }
-    translated.append(modernText(reading.text.slice(offset),'translation-run',words,u.name_notes));right.append(translated);
-    // Original marginal/headnote translations are reading content, not editor metadata.
-    const normalizeNote = text => String(text).replace(/\s+/g,'');
-    const inlineNotes = u.source_notes.filter(n => !(u.id === 'V1-T080-007' && n.source_quote?.includes('品川彌二郞ニユーヨルク')) && typeof n.translation === 'string' && n.translation.trim() && !/^(?:ママ|鼇頭|鰲頭|原文空白[、・]?ママ|原文空白)$/.test(n.translation.trim()) && !normalizeNote(u.translation).includes(normalizeNote(n.translation)));
-    for (const n of inlineNotes) {
-      if (translated.textContent) translated.append(el('span','','\n'));
-      translated.append(modernText((/[鼇鰲]頭/.test(n.source_quote || '') ? '〔原注：鼇頭〕' : '')+headnotePresentation(n.translation),'translation-run',words,u.name_notes));
-    }
-    if (u.translation === '' && !inlineNotes.length) right.append(el('p','empty-text','〔訳本文はありません。原注・訳注を確認してください。〕'));
+    translated.append(modernText(reading.text,'translation-run',words,u.name_notes));right.append(translated);
+    if (!u.translation && !(u.source_notes||[]).some(n=>n.translation)) right.append(el('p','empty-text','〔訳文未掲載〕'));
     const linkedPassage = checkpoint && edition?.passages.find(p => p.id === checkpoint);
     if (linkedPassage) notes.append(checkpointBlock(linkedPassage, words, false, u.name_notes));
   }
-  for (const text of edition?.annotation_notes || []) {
-    const note = el('details', 'cp-note');
-    note.append(el('summary', '', '字形の注'), el('p', '', text));
-    notes.append(note);
+  // Original source annotations are not editorial notes. Only append an original
+  // annotation if its stored text is absent, and a corresponding translated
+  // annotation only if its existing translation is absent from the reading pane.
+  const normalizeNote=t=>String(t||'').replace(/\s+/g,'').replace(/マヽ/g,'ママ');
+  const contentOnly=t=>normalizeNote(t).replace(/^〔(?:原刊注|原本注|原注|傍注|割注|原割注|原頭注)[：:]/,'').replace(/〕$/,'');
+  for(const n of u.source_notes||[]){
+   const q=n.source_quote||n.text||'',tr=n.translation||'';
+   if(/^(?:〔(?:原注|原刊注|原本注|傍注|割注|原割注|原頭注|原文空白|原本空白|ママ)[：:・]|〔(?:ママ|原文空白|原空白)〕)/.test(q)&&!normalizeNote(left.textContent).includes(contentOnly(q)))
+    left.append(el('p','body-text kido-original-annotation',q));
+   if(tr.trim()&&!/^(?:ママ|鼇頭|鰲頭|原文空白[、・]?ママ|原文空白)$/.test(tr.trim())&&!normalizeNote(right.textContent).includes(normalizeNote(tr))&&!(u.id==='V1-T080-007'&&q.includes('品川彌二郞ニユーヨルク')))
+    right.append(textBody('（'+headnotePresentation(tr)+'）','body-text kido-original-annotation',words));
   }
+  const annotationNotes=(edition?.annotation_notes||[]).map(t=>briefLegacyNote(t)).filter(Boolean);
+  if(annotationNotes.length)notes.append(legacyNote([...new Set(annotationNotes)].slice(0,2).join(' ')));
   cols.append(left,right); view.append(cols,notes); return view;
 }
 function buildPage(p,meta,words) {
@@ -278,7 +253,7 @@ function buildPage(p,meta,words) {
   if (!p.translation_ids.length) related.append(el('p','hint','この半頁を参照する訳単位はありません。架空の訳は補っていません。'));
   appendCollation(body,p.collation_notes); body.append(related); view.append(body);
   if (p.hold_unit_ids.length || p.date_OPEN_unit_ids?.length) {
-    view.append(el('p', 'hint', 'この半頁に対応する記事には未確定の箇所があります。各記事の末尾で確認できます。'));
+    view.append(el('p', 'hint', 'この半頁に対応する記事には未確定の箇所があります。'));
   }
   return view;
 }
