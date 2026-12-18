@@ -8,7 +8,28 @@ const $=(root,sel)=>root.querySelector(sel);
 const root=document.querySelector('[data-diary-toolbar]');if(!root)return;
 const hub=root.dataset.diaryToolbar==='hub',params=new URLSearchParams(location.search),main=document.querySelector('.diary-entries');
 const modeEl=$(root,'#kido-view-mode');
-if(modeEl&&main){const applyMode=()=>{main.dataset.viewMode=modeEl.value};modeEl.addEventListener('change',applyMode);applyMode();}
+// R399: site-wide display preference. Storage denial must not block reading.
+const viewKey='kido-reader-view-v1',viewModes=['both','original','translation'];
+function loadReaderView(){
+ for(const storage of ['localStorage','sessionStorage']){
+  try{const value=window[storage].getItem(viewKey);if(viewModes.includes(value))return value;}catch{}
+ }
+ return null;
+}
+function saveReaderView(value){
+ if(!viewModes.includes(value))return;
+ for(const storage of ['localStorage','sessionStorage']){
+  try{window[storage].setItem(viewKey,value);}catch{}
+ }
+}
+if(modeEl&&main){
+ const applyMode=()=>{main.dataset.viewMode=modeEl.value};
+ const restoreMode=()=>{const v=loadReaderView();if(v)modeEl.value=v;applyMode();};
+ modeEl.addEventListener('change',()=>{saveReaderView(modeEl.value);applyMode();});
+ restoreMode();
+ window.addEventListener('pageshow',restoreMode);
+ window.addEventListener('storage',e=>{if(e.key===viewKey)restoreMode();});
+}
 const yearEl=$(root,'.diary-year'),monthEl=$(root,'.diary-month'),calendarEl=$(root,'.diary-calendar'),statusEl=$(root,'.diary-status');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();

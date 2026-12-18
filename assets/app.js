@@ -342,6 +342,23 @@ async function search() {
     setStatus(`「${q}」の検索が完了しました。検索結果を選ぶと本文へ移動します。`);
   } catch (e) { if (token !== searchGeneration) return; $('result-count').textContent = e.message; $('results').replaceChildren(button('この条件で再検索',search)); setStatus(e.message,true); }
 }
+// R399: site-wide display preference. Storage denial must not block reading.
+const viewKey='kido-reader-view-v1',viewModes=['both','original','translation'];
+function loadReaderView(){
+ for(const storage of ['localStorage','sessionStorage']){
+  try{const value=window[storage].getItem(viewKey);if(viewModes.includes(value))return value;}catch{}
+ }
+ return null;
+}
+function saveReaderView(value){
+ if(!viewModes.includes(value))return;
+ for(const storage of ['localStorage','sessionStorage']){
+  try{window[storage].setItem(viewKey,value);}catch{}
+ }
+}
+const toLegacyView={both:'parallel',original:'source',translation:'modern'};
+const fromLegacyView={parallel:'both',source:'original',modern:'translation'};
+function syncLegacyView(){const v=loadReaderView();if(v)$('display-mode').value=toLegacyView[v];}
 function applySettings() {
   const size = Math.max(16,Math.min(28,Number($('font-size').value)||19));
   const line = ['1.8','2.1','2.5'].includes($('line-height').value) ? $('line-height').value : '2.1';
@@ -359,7 +376,7 @@ function route() {
 }
 try {
   catalog = await KIDO.load('catalog'); units = catalog.units; pages = catalog.pages; byId = new Map(units.map(x => [x.id,x])); pageById = new Map(pages.map(x => [x.id,x]));
-  const settings = recall('settings'); if (settings) { $('font-size').value = settings.size || 19; $('line-height').value = settings.line || '2.1'; $('theme').value = settings.theme || 'light'; $('display-mode').value = settings.display || 'parallel'; $('reading-width').value = settings.width || '1200'; } applySettings();
+  const settings = recall('settings'); if (settings) { $('font-size').value = settings.size || 19; $('line-height').value = settings.line || '2.1'; $('theme').value = settings.theme || 'light'; $('display-mode').value = settings.display || 'parallel'; $('reading-width').value = settings.width || '1200'; } syncLegacyView(); applySettings();
   $('date-form').onsubmit = e => { e.preventDefault(); $('query').value=$('date-query').value; $('search-kind').value='all'; search(); };
   $('search-form').onsubmit = e => { e.preventDefault(); search(); };
   $('search-volume').onchange = $('search-kind').onchange = () => { if (searching) search(); };
@@ -372,7 +389,10 @@ try {
   $('previous').onclick = () => step(-1);
   $('next').onclick = () => step(1);
   $('settings-btn').onclick = () => { const hide = !$('settings').hidden; $('settings').hidden = hide; $('settings-btn').setAttribute('aria-expanded',String(!hide)); if (!hide) focusAt($('font-size')); };
-  for (const id of ['font-size','line-height','theme','display-mode','reading-width']) $(id).addEventListener('input',applySettings);
+  for (const id of ['font-size','line-height','theme','reading-width']) $(id).addEventListener('input',applySettings);
+  $('display-mode').addEventListener('input',()=>{saveReaderView(fromLegacyView[$('display-mode').value]);applySettings();});
+  window.addEventListener('pageshow',()=>{syncLegacyView();applySettings();});
+  window.addEventListener('storage',e=>{if(e.key===viewKey){syncLegacyView();applySettings();}});
   $('about-btn').onclick = () => showAbout(); $('close-about').onclick = () => $('about').close();
   for (const id of ['skip-reader','jump-reader','back-reader']) $(id).onclick = e => { e.preventDefault(); focusAt($('reader')); };
   window.addEventListener('hashchange',() => { if (!route()) restoreURL(); });
