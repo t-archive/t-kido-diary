@@ -1,0 +1,10 @@
+
+/* Monthly counts on cross-source research pages. */
+.research-monthly-scroll{overflow-x:auto;margin:1rem 0 0.5rem}
+.research-monthly-scroll table{min-width:42rem;margin:0;font-variant-numeric:tabular-nums}
+.research-monthly-scroll th,.research-monthly-scroll td{padding:.35rem .42rem;text-align:right;white-space:nowrap}
+.research-monthly-scroll tbody th,.research-monthly-scroll tfoot th{text-align:left}
+.research-monthly-scroll caption{text-align:left;margin-bottom:.45rem;color:inherit}
+.research-monthly-scroll .is-zero{color:#56675e}.research-monthly-scroll .no-entry{color:#65726c}
+.research-count-dates li{margin-block:.3em}
+.research-section-other{margin-block:1.2rem}
