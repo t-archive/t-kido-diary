@@ -31,7 +31,7 @@ body.site-layout :is(.ref,.source,.method,.location,.status,.edition,.public-edi
 <meta name="twitter:image" content="https://t-archive.github.io/t-kido-diary/assets/ogp-common.png"/>
 <meta name="twitter:image:alt" content="松と菊をあしらった木戸孝允デジタル史料館の共通画像。木戸孝允の肖像写真をそのまま配置。"/>
 <link rel="stylesheet" href="assets/kido-ai-r10.css">
-<script type="module" src="assets/kido-ai-r10.mjs"></script>
+<script type="module" src="assets/kido-ai-r11.mjs"></script>
 </head><body class="public-page site-layout">
 <header class="site-header"><div class="site-header__inner"><a class="site-header__brand" href="index.html">木戸孝允デジタル史料館</a><nav class="site-header__nav" aria-label="サイト全体"><a href="index.html">トップページ</a><a href="search.html" aria-current="page">横断検索</a><a href="reader.html">日記</a><a href="ibun/index.html">遺文集</a><a href="bunsho/index.html">文書</a><a href="koden/index.html">木戸公伝</a><a href="ryakuden/index.html">略伝</a><a href="anecdotes/index.html">逸事・逸話</a><a href="shokiku-ikou/index.html">松菊遺稿</a><a href="about.html">サイトについて</a></nav></div></header>
 <main class="search-main"><h1>サイト横断検索</h1><p>収録資料をまとめて検索できます。</p>
@@ -39,10 +39,10 @@ body.site-layout :is(.ref,.source,.method,.location,.status,.edition,.public-edi
 <div class="search-results" id="cross-results" aria-live="polite"></div><button id="cross-more" type="button" hidden>さらに表示</button><noscript>サイト横断検索にはJavaScriptが必要です。</noscript>
 <section class="search-panel kido-ai-panel" aria-labelledby="kido-ai-title">
 <h2 id="kido-ai-title">AI史料検索</h2>
-<p>質問に関連する収録史料の引用候補を探します。回答の断定や、木戸本人の発言・原文と訳文の対応の保証は行いません。</p>
+<p>質問に関連する主要史料を横断し、引用と根拠を示したAIの調査結果を表示します。解釈・話者・原文と訳文の対応には確認が必要です。</p>
 <form id="kido-ai-form"><label for="kido-ai-question">質問</label><textarea id="kido-ai-question" maxlength="240" rows="3" placeholder="例：木戸孝允の歯の治療" disabled required></textarea>
 <p class="kido-ai-note">個人情報や機密情報を入力しないでください。AI検索時は質問と候補史料がOpenAIに送信され、認証にはCloudflareを使用します。利用上限があります。再検索にはページの再読み込みが必要です。</p>
-<div id="kido-ai-challenge"></div><button type="submit" id="kido-ai-submit" disabled>AIで引用候補を探す</button>
+<div id="kido-ai-challenge"></div><button type="submit" id="kido-ai-submit" disabled>AIで史料を調べる</button>
 <p id="kido-ai-status" role="status">認証後にAI検索をご利用いただけます。利用上限到達時や認証不能時は通常検索をご利用ください。</p></form>
 <div id="kido-ai-results" aria-live="polite"></div></section>
 </main>
