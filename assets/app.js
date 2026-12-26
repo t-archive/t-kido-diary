@@ -155,6 +155,7 @@ function tocList() {
 }
 function plainTextBody(text, cls = 'body-text', words = [], tag = 'p') {
   text = annotationText(text);
+  if(window.kidoOriginalAnnotationDisplay)text=window.kidoOriginalAnnotationDisplay(text);
   const p = el(tag,cls);
   if (!words.length) { p.textContent = text; return p; }
   const hits = KidoSearch.ranges(text,words), merged = [];
@@ -277,7 +278,7 @@ function buildPage(p,meta,words) {
   if (p.empty_text) body.append(el('p','empty-text','〔原文未掲載〕'));
   const related = el('div','related'), links = el('div','unit-links'); related.append(el('h3','','この半頁に接続する現代語訳'));
   for (const id of p.translation_ids) links.append(unitButton(id)); related.append(links);
-  if (!p.translation_ids.length) related.append(el('p','hint','〔訳文未掲載〕'));
+  if (!p.translation_ids.length) related.append(el('p','hint',p.empty_text ? 'この半頁には翻訳対象の本文がありません。' : '〔訳文未掲載〕'));
   appendCollation(body,p.collation_notes); body.append(related); view.append(body);
   if (p.hold_unit_ids.length || p.date_OPEN_unit_ids?.length) {
     view.append(el('p', 'hint', 'この半頁に対応する記事には未確定の箇所があります。'));

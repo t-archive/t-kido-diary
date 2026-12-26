@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow"><title>サイト横断検索｜木戸孝允デジタル史料館</title>
-<meta name="description" content="木戸孝允日記・遺文集・文書・松菊木戸公伝・木戸松菊略伝をまとめて検索できます。">
+<meta name="description" content="木戸孝允の日記・遺文集・書簡・伝記・詩文など、収録資料の原文・現代語訳を横断検索できます。">
 <link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/public.css"><link rel="stylesheet" href="assets/japanese-fonts.css"><link rel="stylesheet" href="assets/site-chrome.css">
 
 <style>
@@ -30,10 +30,21 @@ body.site-layout :is(.ref,.source,.method,.location,.status,.edition,.public-edi
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://t-archive.github.io/t-kido-diary/assets/ogp-common.png"/>
 <meta name="twitter:image:alt" content="松と菊をあしらった木戸孝允デジタル史料館の共通画像。木戸孝允の肖像写真をそのまま配置。"/>
+<link rel="stylesheet" href="assets/kido-ai-r10.css">
+<script type="module" src="assets/kido-ai-r10.mjs"></script>
 </head><body class="public-page site-layout">
 <header class="site-header"><div class="site-header__inner"><a class="site-header__brand" href="index.html">木戸孝允デジタル史料館</a><nav class="site-header__nav" aria-label="サイト全体"><a href="index.html">トップページ</a><a href="search.html" aria-current="page">横断検索</a><a href="reader.html">日記</a><a href="ibun/index.html">遺文集</a><a href="bunsho/index.html">文書</a><a href="koden/index.html">木戸公伝</a><a href="ryakuden/index.html">略伝</a><a href="anecdotes/index.html">逸事・逸話</a><a href="shokiku-ikou/index.html">松菊遺稿</a><a href="about.html">サイトについて</a></nav></div></header>
-<main class="search-main"><h1>サイト横断検索</h1><p>日記・遺文集・文書・木戸公伝上下巻・略伝・逸事・逸話・松菊遺稿をまとめて検索できます。</p>
-<section class="search-panel"><form class="cross-form" id="cross-form"><label>検索語<input id="cross-query" type="search" placeholder="人名・地名・年月日・本文など" autocomplete="off" required></label><label>検索対象<select id="cross-scope"><option value="all">すべての資料</option><option value="diary">木戸孝允日記</option><option value="ibun">木戸孝允遺文集</option><option value="bunsho">木戸孝允文書</option><option value="koden">松菊木戸公伝 上巻</option><option value="koden-v02">松菊木戸公伝 下巻</option><option value="itsuji">史実考証 木戸松菊公逸事</option><option value="itwa">史実参照 木戸松菊公逸話</option><option value="ryakuden">木戸松菊略伝</option><option value="shokiku">松菊遺稿</option></select></label><button type="submit">検索</button></form><p class="search-status" id="cross-status" role="status">検索語を入力してください。</p></section>
-<div class="search-results" id="cross-results" aria-live="polite"></div><button id="cross-more" type="button" hidden>さらに表示</button><noscript>サイト横断検索にはJavaScriptが必要です。</noscript></main>
+<main class="search-main"><h1>サイト横断検索</h1><p>収録資料をまとめて検索できます。</p>
+<section class="search-panel"><form class="cross-form" id="cross-form"><label>検索語<input id="cross-query" type="search" placeholder="人名・地名・年月日・本文など" autocomplete="off" required></label><label>検索対象<select id="cross-scope"><option value="all">すべての資料</option><option value="diary">木戸孝允日記</option><option value="ibun">木戸孝允遺文集</option><option value="bunsho">木戸孝允文書</option><option value="koden">松菊木戸公伝 上巻</option><option value="koden-v02">松菊木戸公伝 下巻</option><option value="itsuji">史実考証 木戸松菊公逸事</option><option value="itwa">史実参照 木戸松菊公逸話</option><option value="ryakuden">木戸松菊略伝</option><option value="shokiku">松菊遺稿</option><option value="additional-sources">追加史料（伝記・言行録）</option></select></label><button type="submit">検索</button></form><p class="search-status" id="cross-status" role="status">検索語を入力してください。</p></section>
+<div class="search-results" id="cross-results" aria-live="polite"></div><button id="cross-more" type="button" hidden>さらに表示</button><noscript>サイト横断検索にはJavaScriptが必要です。</noscript>
+<section class="search-panel kido-ai-panel" aria-labelledby="kido-ai-title">
+<h2 id="kido-ai-title">AI史料検索</h2>
+<p>質問に関連する収録史料の引用候補を探します。回答の断定や、木戸本人の発言・原文と訳文の対応の保証は行いません。</p>
+<form id="kido-ai-form"><label for="kido-ai-question">質問</label><textarea id="kido-ai-question" maxlength="240" rows="3" placeholder="例：木戸孝允の歯の治療" disabled required></textarea>
+<p class="kido-ai-note">個人情報や機密情報を入力しないでください。AI検索時は質問と候補史料がOpenAIに送信され、認証にはCloudflareを使用します。利用上限があります。再検索にはページの再読み込みが必要です。</p>
+<div id="kido-ai-challenge"></div><button type="submit" id="kido-ai-submit" disabled>AIで引用候補を探す</button>
+<p id="kido-ai-status" role="status">認証後にAI検索をご利用いただけます。利用上限到達時や認証不能時は通常検索をご利用ください。</p></form>
+<div id="kido-ai-results" aria-live="polite"></div></section>
+</main>
 <footer class="site-footer"><div class="site-footer__inner"><nav class="site-footer__links" aria-label="サイト情報"><a href="about.html">本サイトについて</a><a href="about.html#contact">お問い合わせ</a></nav><a class="site-footer__copyright" href="about.html#copyright">© 2026 AR</a></div></footer>
-<script defer src="assets/site-search.js"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a5f304fe8fff49a4845f93cfbe2d3080"}'></script><!-- End Cloudflare Web Analytics --></body></html>
+<script defer src="assets/annotation-display.js?v=R06"></script><script defer src="assets/site-search.js?v=R08"></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a5f304fe8fff49a4845f93cfbe2d3080"}'></script><!-- End Cloudflare Web Analytics --></body></html>
